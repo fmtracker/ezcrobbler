@@ -123,7 +123,7 @@ func (m deviceModel) View() tea.View {
 		Padding(0, 2).Render(spaced(m.auth.UserCode))
 	left := time.Until(m.expires).Round(time.Second)
 	var b strings.Builder
-	b.WriteString(boldStyle.Render("Approve ezcrobble in your browser") + "\n\n")
+	b.WriteString(boldStyle.Render("Approve ezcrobbler in your browser") + "\n\n")
 	b.WriteString(row("Go to", 8, accentStyle.Underline(true).Render(m.auth.VerificationURI)) + "\n\n")
 	b.WriteString(row("Code", 8, code) + "\n\n")
 	b.WriteString(m.spinner.View() + " " + subtleStyle.Render(fmt.Sprintf("waiting for approval · code expires in %s", DurationText(max(left, 0)))))

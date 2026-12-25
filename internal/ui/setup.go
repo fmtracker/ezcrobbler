@@ -10,7 +10,7 @@ import (
 
 	"charm.land/huh/v2"
 
-	"github.com/fmtracker/ezcrobble/internal/config"
+	"github.com/fmtracker/ezcrobbler/internal/config"
 )
 
 // Setup is what the setup form fills in.

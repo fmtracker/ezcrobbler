@@ -15,8 +15,8 @@ import (
 
 	fmtracker "github.com/fmtracker/libgo"
 
-	"github.com/fmtracker/ezcrobble/internal/config"
-	"github.com/fmtracker/ezcrobble/internal/lastfm"
+	"github.com/fmtracker/ezcrobbler/internal/config"
+	"github.com/fmtracker/ezcrobbler/internal/lastfm"
 )
 
 const base = 1_500_000_000

@@ -1,4 +1,4 @@
-# ezcrobble
+# ezcrobbler
 
 Imports a [Last.fm](https://www.last.fm) listening history into
 [FmTracker](https://github.com/fmtracker/femme), in a terminal UI built with Charm's Bubble Tea, Bubbles,
@@ -35,12 +35,12 @@ direnv allow   # or: nix develop
 go run .
 ```
 
-or `nix run github:fmtracker/ezcrobble`, or `go install github.com/fmtracker/ezcrobble@latest`.
+or `nix run github:fmtracker/ezcrobbler`, or `go install github.com/fmtracker/ezcrobbler@latest`.
 
 Without a terminal, or with `-y`, it asks nothing and logs instead, for scripts and servers:
 
 ```sh
-LASTFM_API_KEY=... FMTRACKER_TOKEN=... ezcrobble -y --lastfm-user rj --url https://fm.example.com
+LASTFM_API_KEY=... FMTRACKER_TOKEN=... ezcrobbler -y --lastfm-user rj --url https://fm.example.com
 ```
 
 ## Configuration
@@ -64,9 +64,9 @@ Flags override the environment, which overrides the config file.
 | `--no-save` | | do not write the config file |
 | `-y` | | ask nothing |
 
-Settings are kept in `~/.config/ezcrobble/config.json` (`$XDG_CONFIG_HOME`), mode 600. The API key
+Settings are kept in `~/.config/ezcrobbler/config.json` (`$XDG_CONFIG_HOME`), mode 600. The API key
 and token are only written when "Remember these settings" is on; passwords never are. Progress is
-in `~/.local/state/ezcrobble/state.json` (`$XDG_STATE_HOME`), per Last.fm user and FmTracker account.
+in `~/.local/state/ezcrobbler/state.json` (`$XDG_STATE_HOME`), per Last.fm user and FmTracker account.
 
 Exit status: 0 done, 1 failed, 2 bad settings, 130 stopped.
 

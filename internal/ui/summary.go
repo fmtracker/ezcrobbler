@@ -8,9 +8,9 @@ import (
 
 	"charm.land/huh/v2"
 
-	"github.com/fmtracker/ezcrobble/internal/config"
-	"github.com/fmtracker/ezcrobble/internal/lastfm"
-	"github.com/fmtracker/ezcrobble/internal/migrate"
+	"github.com/fmtracker/ezcrobbler/internal/config"
+	"github.com/fmtracker/ezcrobbler/internal/lastfm"
+	"github.com/fmtracker/ezcrobbler/internal/migrate"
 )
 
 // Accounts renders both ends of the import once they answered.

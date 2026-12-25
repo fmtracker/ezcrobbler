@@ -35,7 +35,7 @@ type State struct {
 	Imports map[string]*Progress `json:"imports"`
 }
 
-// StatePath is $XDG_STATE_HOME/ezcrobble/state.json.
+// StatePath is $XDG_STATE_HOME/ezcrobbler/state.json.
 func StatePath() string { return filepath.Join(dir("XDG_STATE_HOME", ".local/state"), "state.json") }
 
 // Key names an import from a Last.fm user to a FmTracker account.

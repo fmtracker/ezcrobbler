@@ -14,7 +14,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/fmtracker/ezcrobble/internal/migrate"
+	"github.com/fmtracker/ezcrobbler/internal/migrate"
 )
 
 // Labels name the two ends of an import for display.

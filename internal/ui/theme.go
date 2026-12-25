@@ -49,7 +49,7 @@ var (
 
 // Banner is the title line shown above every screen.
 func Banner() string {
-	return badgeStyle.Render("♫ ezcrobble") + "  " +
+	return badgeStyle.Render("♫ ezcrobbler") + "  " +
 		lastfmStyle.Render("Last.fm") + subtleStyle.Render(" → ") + fmTrackerStyle.Render("FmTracker")
 }
 

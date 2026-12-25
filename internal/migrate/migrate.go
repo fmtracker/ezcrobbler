@@ -11,8 +11,8 @@ import (
 
 	fmtracker "github.com/fmtracker/libgo"
 
-	"github.com/fmtracker/ezcrobble/internal/config"
-	"github.com/fmtracker/ezcrobble/internal/lastfm"
+	"github.com/fmtracker/ezcrobbler/internal/config"
+	"github.com/fmtracker/ezcrobbler/internal/lastfm"
 )
 
 // MaxBatch is the most plays FmTracker takes in one request.

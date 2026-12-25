@@ -1,4 +1,4 @@
-// Command ezcrobble copies a Last.fm listening history into FmTracker.
+// Command ezcrobbler copies a Last.fm listening history into FmTracker.
 package main
 
 import (
@@ -22,10 +22,10 @@ import (
 	fmtracker "github.com/fmtracker/libgo"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/fmtracker/ezcrobble/internal/config"
-	"github.com/fmtracker/ezcrobble/internal/lastfm"
-	"github.com/fmtracker/ezcrobble/internal/migrate"
-	"github.com/fmtracker/ezcrobble/internal/ui"
+	"github.com/fmtracker/ezcrobbler/internal/config"
+	"github.com/fmtracker/ezcrobbler/internal/lastfm"
+	"github.com/fmtracker/ezcrobbler/internal/migrate"
+	"github.com/fmtracker/ezcrobbler/internal/ui"
 )
 
 var version = "dev"
@@ -55,7 +55,7 @@ type app struct {
 }
 
 func run() int {
-	flags := flag.NewFlagSet("ezcrobble", flag.ContinueOnError)
+	flags := flag.NewFlagSet("ezcrobbler", flag.ContinueOnError)
 	var (
 		lfmKey       = flags.String("lastfm-key", "", "Last.fm API key (env LASTFM_API_KEY)")
 		lfmUser      = flags.String("lastfm-user", "", "Last.fm username to import (env LASTFM_USER)")
@@ -75,7 +75,7 @@ func run() int {
 		showVersion  = flags.Bool("version", false, "print the version")
 	)
 	flags.Usage = func() {
-		fmt.Fprintf(os.Stderr, "ezcrobble %s: import Last.fm scrobbles into FmTracker\n\nUsage: ezcrobble [flags]\n\n", version)
+		fmt.Fprintf(os.Stderr, "ezcrobbler %s: import Last.fm scrobbles into FmTracker\n\nUsage: ezcrobbler [flags]\n\n", version)
 		flags.PrintDefaults()
 		fmt.Fprintf(os.Stderr, "\nSettings are kept in %s\nProgress is kept in %s\n", config.Path(), config.StatePath())
 	}
@@ -86,7 +86,7 @@ func run() int {
 		return exitUsage
 	}
 	if *showVersion {
-		fmt.Println("ezcrobble", version)
+		fmt.Println("ezcrobbler", version)
 		return exitOK
 	}
 
@@ -151,7 +151,7 @@ func (a *app) main(ctx context.Context) int {
 		a.setup.Finish()
 		if err := a.setup.Validate(); err != nil {
 			a.logger.Error("missing settings", "err", err)
-			fmt.Fprintln(os.Stderr, "run ezcrobble in a terminal without -y to fill them in, or see ezcrobble -h")
+			fmt.Fprintln(os.Stderr, "run ezcrobbler in a terminal without -y to fill them in, or see ezcrobbler -h")
 			return exitUsage
 		}
 	}
@@ -163,7 +163,7 @@ func (a *app) main(ctx context.Context) int {
 		return a.fail("dates", err)
 	}
 
-	userAgent := "fmtracker-ezcrobble/" + version
+	userAgent := "fmtracker-ezcrobbler/" + version
 	lfm := lastfm.New(cfg.LastfmAPIKey, userAgent)
 	if a.lastfmURL != "" {
 		lfm.BaseURL = a.lastfmURL

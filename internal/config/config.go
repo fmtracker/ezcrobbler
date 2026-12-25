@@ -45,16 +45,16 @@ func Defaults() Config {
 
 func dir(env, fallback string) string {
 	if d := os.Getenv(env); d != "" {
-		return filepath.Join(d, "ezcrobble")
+		return filepath.Join(d, "ezcrobbler")
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return filepath.Join(os.TempDir(), "ezcrobble")
+		return filepath.Join(os.TempDir(), "ezcrobbler")
 	}
-	return filepath.Join(home, fallback, "ezcrobble")
+	return filepath.Join(home, fallback, "ezcrobbler")
 }
 
-// Path is $XDG_CONFIG_HOME/ezcrobble/config.json.
+// Path is $XDG_CONFIG_HOME/ezcrobbler/config.json.
 func Path() string { return filepath.Join(dir("XDG_CONFIG_HOME", ".config"), "config.json") }
 
 // Load reads the file at path over the defaults. A missing file is not an error.

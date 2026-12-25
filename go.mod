@@ -1,4 +1,4 @@
-module github.com/fmtracker/ezcrobble
+module github.com/fmtracker/ezcrobbler
 
 go 1.26.0
 

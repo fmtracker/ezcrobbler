@@ -1,5 +1,5 @@
 {
-  description = "ezcrobble: import Last.fm scrobbles into FmTracker";
+  description = "ezcrobbler: import Last.fm scrobbles into FmTracker";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -22,7 +22,7 @@
         in
         {
           default = pkgs.buildGoModule {
-            pname = "ezcrobble";
+            pname = "ezcrobbler";
             version = "0.1.0";
             src = self;
             vendorHash = "sha256-BC16VMqQ0Wl5ClSCThFq6rtopNKQjq5v0eD2zMq2xv0=";
@@ -32,7 +32,7 @@
               "-w"
               "-X main.version=0.1.0"
             ];
-            meta.mainProgram = "ezcrobble";
+            meta.mainProgram = "ezcrobbler";
           };
         }
       );
